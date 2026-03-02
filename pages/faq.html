@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ & Legal | FreshDrop Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main id="main-content" style="padding-top: calc(var(--nav-height) + 2rem); padding-bottom: 4rem;">
+        <div class="container" style="max-width: 800px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center;">Frequently Asked Questions</h1>
+
+            <div class="faq-item">
+                <div class="faq-q">Where do you deliver?</div>
+                <div class="faq-a">Currently, we offer same-day delivery in selected areas of Karachi and next-day
+                    delivery for Lahore and Islamabad.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">How long do the juices stay fresh?</div>
+                <div class="faq-a">Our raw cold-pressed juices are unpasteurized. Keep them refrigerated immediately
+                    upon receipt. They stay fresh for up to 3 days (72 hours).</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Do you add sugar or water?</div>
+                <div class="faq-a">Never. Our juices are 100% pure extracted fruit and vegetable nectar with zero added
+                    water, sugar, or preservatives.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Can I pay via EasyPaisa?</div>
+                <div class="faq-a">Yes! We fully support manual EasyPaisa transfers. Simply select it at checkout,
+                    transfer the amount to the provided account, and enter your 11-digit Transaction ID.</div>
+            </div>
+
+            <!-- Legal section in same file for brevity -->
+            <h1 style="font-size: 2.5rem; margin-top: 4rem; margin-bottom: 2rem; text-align: center;" id="legal">Privacy
+                Policy & Terms</h1>
+            <p><strong>Privacy Policy:</strong> We collect basic information like name, phone, and address solely to
+                process your orders. Your data is not sold to third parties.</p>
+            <p class="mt-2"><strong>Terms & Conditions:</strong> Due to the perishable nature of our products, we do not
+                accept returns. If a bottle arrives damaged, please contact us via WhatsApp within 2 hours of delivery
+                for a replacement.</p>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

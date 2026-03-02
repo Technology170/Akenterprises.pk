@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | FreshDrop Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .checkout-page {
+            padding-top: calc(var(--nav-height) + 2rem);
+            padding-bottom: 4rem;
+            background-color: var(--bg-light);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .checkout-panel {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Payment Selection */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-green);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary-green);
+            background-color: var(--light-green);
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 1rem;
+            transform: scale(1.2);
+            accent-color: var(--primary-green);
+        }
+
+        .payment-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-title {
+            font-weight: 600;
+        }
+
+        .payment-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* EasyPaisa Box */
+        .easypaisa-instructions {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f4f6f2;
+            border-left: 4px solid var(--primary-green);
+            border-radius: 0.5rem;
+        }
+
+        .easypaisa-instructions.active {
+            display: block;
+        }
+
+        .biller-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            border: 1px dashed var(--border-color);
+        }
+
+        /* Order Summary */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        @media (max-width: 992px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main id="main-content" class="checkout-page">
+        <div class="container">
+            <div id="empty-checkout" style="display: none; text-align: center; padding: 4rem;">
+                <h2>Your cart is empty</h2>
+                <p class="mt-2 mb-4">Add some fresh juices to your cart before checking out.</p>
+                <a href="shop.html" class="btn btn-primary">Browse Juices</a>
+            </div>
+
+            <div class="checkout-grid" id="checkout-content">
+                <!-- Left: Forms -->
+                <div>
+                    <form id="checkoutForm">
+                        <div class="checkout-panel mb-4">
+                            <h2 class="panel-title">1. Shipping Details</h2>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="fname" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lname" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="03XXXXXXXXX"
+                                        required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Full Address *</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">City *</label>
+                                    <select class="form-control" id="city" required>
+                                        <option value="">Select City</option>
+                                        <option value="karachi">Karachi</option>
+                                        <option value="lahore">Lahore</option>
+                                        <option value="islamabad">Islamabad</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Delivery Note (Optional)</label>
+                                    <input type="text" class="form-control" id="note">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-panel">
+                            <h2 class="panel-title">2. Payment Method</h2>
+                            <div class="payment-methods">
+                                <!-- EasyPaisa -->
+                                <label class="payment-option selected" id="opt-easypaisa">
+                                    <input type="radio" name="payment" value="easypaisa" checked>
+                                    <div class="payment-details">
+                                        <span class="payment-title">EasyPaisa (Online Transfer)</span>
+                                        <span class="payment-subtitle">Send payment to our merchant account
+                                            instantly</span>
+                                    </div>
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Easypaisa_logo.svg/512px-Easypaisa_logo.svg.png"
+                                        alt="EasyPaisa" style="height: 24px; margin-left: auto;">
+                                </label>
+
+                                <!-- COD -->
+                                <label class="payment-option" id="opt-cod">
+                                    <input type="radio" name="payment" value="cod">
+                                    <div class="payment-details">
+                                        <span class="payment-title">Cash on Delivery (COD)</span>
+                                        <span class="payment-subtitle">Pay when you receive the order</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- EasyPaisa Conditional Instructions -->
+                            <div class="easypaisa-instructions active" id="easypaisa-box">
+                                <h4>How to pay with EasyPaisa:</h4>
+                                <ol style="margin-left: 1.5rem; margin-top: 0.5rem; margin-bottom: 1rem;">
+                                    <li>Open your EasyPaisa App</li>
+                                    <li>Send total amount to the account below</li>
+                                    <li>Save the 11-digit Transaction ID (TID) from the SMS</li>
+                                </ol>
+
+                                <div class="biller-info">
+                                    <strong>Account Title:</strong> FreshDrop Retail<br>
+                                    <strong>Account Number:</strong> 0300 1234567
+                                </div>
+
+                                <div class="form-group mb-0">
+                                    <label class="form-label">Enter Transaction ID (TID) *</label>
+                                    <input type="text" class="form-control" id="tid" placeholder="e.g. 19283746591"
+                                        pattern="[0-9]{11}" title="Please enter a valid 11-digit TID">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-4"
+                                style="font-size: 1.2rem; padding: 1rem;">Place Order</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Summary -->
+                <div class="checkout-panel">
+                    <h2 class="panel-title">Order Summary</h2>
+                    <div id="checkout-items-list" style="margin-bottom: 1.5rem;">
+                        <!-- JS Items -->
+                    </div>
+
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">Rs. 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery</span>
+                        <span>Rs. 200</span>
+                    </div>
+                    <div class="summary-item" style="border-top: 2px solid var(--border-color); padding-top: 1rem;">
+                        <strong>Total</strong>
+                        <strong class="summary-total" id="checkout-grand-total">Rs. 0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Modal -->
+            <div id="success-modal"
+                style="display: none; position: fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+                <div
+                    style="background:white; padding: 3rem; border-radius: 1rem; max-width: 500px; text-align: center;">
+                    <i data-lucide="check-circle"
+                        style="color: var(--primary-green); width: 64px; height: 64px; margin-bottom: 1.5rem;"></i>
+                    <h2 style="margin-bottom: 1rem;">Order Placed Successfully!</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Thank you for your order. You will receive
+                        an SMS confirmation shortly.</p>
+                    <a href="../index.html" class="btn btn-primary" onclick="clearCart()">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Prevent actual cart drawer from opening on this page
+            const originalOpenCart = typeof openCart === 'function' ? openCart : () => { };
+            window.openCart = function () {
+                // do nothing on checkout page
+                updateCheckoutUI();
+            };
+
+            function updateCheckoutUI() {
+                const checkoutItems = document.getElementById('checkout-items-list');
+                const emptyMsg = document.getElementById('empty-checkout');
+                const contentGrid = document.getElementById('checkout-content');
+
+                if (!cart || cart.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    contentGrid.style.display = 'none';
+                    return;
+                }
+
+                emptyMsg.style.display = 'none';
+                contentGrid.style.display = 'grid';
+
+                checkoutItems.innerHTML = '';
+                let subtotal = 0;
+
+                cart.forEach(item => {
+                    subtotal += (item.price * item.quantity);
+                    const el = document.createElement('div');
+                    el.className = 'summary-item';
+                    el.style.fontSize = '0.95rem';
+                    el.innerHTML = `
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <span style="color:var(--text-muted)">${item.size} x ${item.quantity}</span>
+                        </div>
+                        <div>Rs. ${item.price * item.quantity}</div>
+                    `;
+                    checkoutItems.appendChild(el);
+                });
+
+                const delivery = 200;
+                const total = subtotal + delivery;
+
+                document.getElementById('checkout-subtotal').innerText = `Rs. ${subtotal}`;
+                document.getElementById('checkout-grand-total').innerText = `Rs. ${total}`;
+            }
+
+            // Payment Toggle Logic
+            const radios = document.querySelectorAll('input[name="payment"]');
+            const epBox = document.getElementById('easypaisa-box');
+            const tidInput = document.getElementById('tid');
+
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    // Reset styling
+                    document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+                    e.target.closest('.payment-option').classList.add('selected');
+
+                    if (e.target.value === 'easypaisa') {
+                        epBox.classList.add('active');
+                        tidInput.setAttribute('required', 'true');
+                    } else {
+                        epBox.classList.remove('active');
+                        tidInput.removeAttribute('required');
+                    }
+                });
+            });
+
+            // Initial toggle state
+            tidInput.setAttribute('required', 'true');
+
+            // Form Submit Logic
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Show success modal
+                const modal = document.getElementById('success-modal');
+                modal.style.display = 'flex';
+                lucide.createIcons();
+            });
+
+            updateCheckoutUI();
+        });
+
+        function clearCart() {
+            localStorage.removeItem('freshdrop_cart');
+        }
+    </script>
+</body>
+
+</html>

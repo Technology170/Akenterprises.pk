@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | FreshDrop Juices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main id="main-content" style="padding-top: var(--nav-height);">
+        <!-- About Header -->
+        <section class="section" style="background-color: var(--light-green); text-align: center;">
+            <div class="container">
+                <h1 style="font-size: 3rem; color: var(--dark-green); margin-bottom: 1rem;">Our Story</h1>
+                <p style="max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Pioneering the raw, cold-pressed juice
+                    movement in Pakistan.</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="section">
+            <div class="container" style="max-width: 800px;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary-green);">Mission</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">At FreshDrop, our mission is
+                    simple: to make healthy living accessible, delicious, and convenient for everyone in Pakistan. We
+                    believe that nature provides the best medicine, and our cold-pressed juices are designed to deliver
+                    maximum nutrition straight to your cells.</p>
+
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary-green);">The Cold-Pressed Difference</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8;">Unlike traditional centrifugal
+                    juicers that use fast-spinning blades that generate heat and destroy vital enzymes, our hydraulic
+                    cold-press method applies raw pressure. This gentle extraction process yields a nutrient-dense,
+                    vibrant juice that stays fresh for up to 72 hours, with absolutely no pasteurization or
+                    preservatives added.</p>
+
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary-green);">Sourced Locally</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8;">We proudly partner with local farmers across Punjab and
+                    Sindh to source the freshest seasonal produce. By supporting local agriculture, we ensure our carbon
+                    footprint remains low while guaranteeing maximum freshness from farm to bottle.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

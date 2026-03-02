@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | FreshDrop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .product-page {
+            padding-top: calc(var(--nav-height) + 4rem);
+            padding-bottom: 4rem;
+        }
+
+        .product-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: var(--bg-white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-image-large {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            background: var(--light-green);
+        }
+
+        .product-title-large {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+
+        .product-price-large {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 2rem;
+        }
+
+        .size-selector {
+            margin-bottom: 2rem;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .size-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border-color);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .size-btn.active {
+            border-color: var(--primary-green);
+            background: var(--light-green);
+            color: var(--dark-green);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .qty-input {
+            width: 80px;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+        }
+
+        .add-btn {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .meta-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            background: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .nutrition-item {
+            text-align: center;
+        }
+
+        .nutrition-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        .nutrition-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .product-details-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main id="main-content" class="product-page">
+        <div class="container">
+            <div id="product-not-found" style="display: none; text-align: center; padding: 4rem;">
+                <h2>Product not found</h2>
+                <a href="shop.html" class="btn btn-primary mt-4">Return to Shop</a>
+            </div>
+
+            <div class="product-details-grid" id="product-display" style="display: none;">
+                <!-- Left: Image -->
+                <div class="product-image-container">
+                    <img id="detail-img" src="" alt="" class="product-image-large">
+                </div>
+
+                <!-- Right: Info -->
+                <div class="product-info-container">
+                    <h1 id="detail-title" class="product-title-large"></h1>
+                    <p id="detail-desc" style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem;"></p>
+
+                    <div id="detail-price" class="product-price-large"></div>
+
+                    <div class="size-selector">
+                        <strong>Select Size:</strong>
+                        <div class="size-options" id="size-options">
+                            <!-- Buttons injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <input type="number" id="detail-qty" class="qty-input" value="1" min="1">
+                        <button id="detail-add-btn" class="btn btn-primary add-btn">
+                            <i data-lucide="shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+
+                    <div class="meta-section">
+                        <h4 class="meta-title"><i data-lucide="leaf"></i> Ingredients</h4>
+                        <div class="tags-list" id="detail-ingredients"></div>
+                    </div>
+
+                    <div class="meta-section">
+                        <h4 class="meta-title"><i data-lucide="activity"></i> Nutrition Facts (per 250ml)</h4>
+                        <div class="nutrition-grid">
+                            <div class="nutrition-item">
+                                <div class="nutrition-val" id="nut-cal"></div>
+                                <div class="nutrition-label">Calories</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-val" id="nut-sugar"></div>
+                                <div class="nutrition-label">Natural Sugar</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-val" id="nut-fiber"></div>
+                                <div class="nutrition-label">Fiber</div>
+                            </div>
+                            <div class="nutrition-item">
+                                <div class="nutrition-val" id="nut-vitc"></div>
+                                <div class="nutrition-label">Vitamin C</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Global Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <!-- Inside contents same as before -->
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block">Checkout</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                document.getElementById('product-not-found').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('product-display').style.display = 'grid';
+
+            // Set image and title
+            const imgEl = document.getElementById('detail-img');
+            imgEl.src = '../' + product.image;
+            imgEl.alt = product.name;
+            // Fallback
+            imgEl.onerror = function () {
+                this.src = `https://placehold.co/600x600/eafaf1/27ae60?text=${encodeURIComponent(product.name)}`;
+            };
+
+            document.getElementById('detail-title').innerText = product.name;
+            document.getElementById('detail-desc').innerText = product.description;
+
+            // Set ingredients
+            const ingEl = document.getElementById('detail-ingredients');
+            product.ingredients.forEach(ing => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerText = ing;
+                ingEl.appendChild(span);
+            });
+
+            // Set Nutrition
+            document.getElementById('nut-cal').innerText = product.nutrition.calories;
+            document.getElementById('nut-sugar').innerText = product.nutrition.sugar;
+            document.getElementById('nut-fiber').innerText = product.nutrition.fiber;
+            document.getElementById('nut-vitc').innerText = product.nutrition.vitaminC;
+
+            // Handle Size & Pricing
+            let currentSize = '250ml';
+            let currentPrice = product.price[currentSize];
+            const priceEl = document.getElementById('detail-price');
+            priceEl.innerText = `Rs. ${currentPrice}`;
+
+            const sizeContainer = document.getElementById('size-options');
+            Object.keys(product.price).forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = `size-btn ${size === currentSize ? 'active' : ''}`;
+                btn.innerText = size;
+                btn.onclick = (e) => {
+                    // Update active class
+                    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    // Update current values
+                    currentSize = size;
+                    currentPrice = product.price[size];
+                    priceEl.innerText = `Rs. ${currentPrice}`;
+                };
+                sizeContainer.appendChild(btn);
+            });
+
+            // Handle Add to Cart explicitly for this page
+            document.getElementById('detail-add-btn').addEventListener('click', () => {
+                const qty = parseInt(document.getElementById('detail-qty').value) || 1;
+                addToCart(product.id, product.name, currentSize, currentPrice, qty, '../' + product.image);
+            });
+        });
+    </script>
+</body>
+
+</html>

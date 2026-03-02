@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FreshDrop - Premium Cold-Pressed Juices in Pakistan. 100% natural, no artificial preservatives. Order online today.">
+    <title>FreshDrop | Premium Cold-Pressed Juices</title>
+
+    <!-- Google Fonts: Outfit for clean, modern sans-serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Fresh. Pure. Natural.</h1>
+                <p>Revitalize your body with our premium selection of 100% natural, cold-pressed juices. No added sugar.
+                    No preservatives. Just pure goodness delivered straight to your door across Pakistan.</p>
+                <div class="hero-ctas">
+                    <a href="pages/shop.html" class="btn btn-primary">Shop Now</a>
+                    <a href="#featured" class="btn btn-secondary">Explore Menu</a>
+                </div>
+            </div>
+            <div class="hero-image-overlay"></div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="featured" class="section">
+            <div class="container">
+                <h2 class="section-title">Best Sellers</h2>
+                <div class="product-grid" id="featured-grid">
+                    <!-- Products injected via JS -->
+                </div>
+                <div class="text-center mt-4">
+                    <a href="pages/shop.html" class="btn btn-secondary">View All Juices</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="section" style="background-color: var(--light-green);">
+            <div class="container">
+                <h2 class="section-title">The FreshDrop Difference</h2>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i data-lucide="droplet"></i></div>
+                        <h3>100% Fresh Ingredients</h3>
+                        <p>We source only the ripest, finest fruits from local farms in Pakistan every morning.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                        <h3>No Preservatives</h3>
+                        <p>Our raw juices contain absolutely zero artificial flavors, colors, or preservatives.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+                        <h3>Hygienic Production</h3>
+                        <p>Cold-pressed using state-of-the-art European machines in a sterile environment.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon"><i data-lucide="truck"></i></div>
+                        <h3>Fast Delivery</h3>
+                        <p>Delivered ice-cold to your doorstep to guarantee maximum freshness and taste.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">How It's Made</h2>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h3>Careful Selection</h3>
+                            <p>Hand-picking the highest quality seasonal fruits from our trusted local farmers.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h3>Cold-Press Extraction</h3>
+                            <p>Our hydraulic press gently extracts nectar without heat, preserving vital enzymes and
+                                nutrients.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h3>Bottled Fresh</h3>
+                            <p>Sealed instantly in eco-friendly bottles and chilled immediately to lock in the purity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section" style="background-color: var(--primary-green); color: white; text-align: center;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Experience True Freshness</h2>
+                <p style="font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.9;">Boost your immunity and energy levels
+                    with our daily bundles.</p>
+                <a href="pages/shop.html" class="btn btn-accent" style="font-size: 1.2rem; padding: 1rem 3rem;">Order
+                    Fresh Juice Today</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <!-- Global Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cart-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected via JS -->
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+            <a href="pages/checkout.html" class="btn btn-primary btn-block">Checkout</a>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
